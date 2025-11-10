@@ -7,5 +7,8 @@ object Routes {
     const val MOVIE_DETAIL = "movie_detail/{movieId}"
     const val MOVIE_FILTERS = "movie_filters"
 
+    const val PROFILE = "profile"
+    const val PROFILE_EDIT = "profile_edit"
+
     fun createMovieDetailRoute(movieId: Long) = "movie_detail/$movieId"
 }

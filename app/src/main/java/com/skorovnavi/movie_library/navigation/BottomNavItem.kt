@@ -18,4 +18,10 @@ sealed class BottomNavItem(
         icon = R.drawable.ic_star,
         title = R.string.favorites_title,
     )
+
+    object Profile : BottomNavItem(
+        route = "profile",
+        icon = R.drawable.ic_profile,
+        title = R.string.profile_title,
+    )
 }

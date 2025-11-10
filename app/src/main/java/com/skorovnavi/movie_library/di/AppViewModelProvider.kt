@@ -10,11 +10,14 @@ import com.skorovnavi.movie_library.domain.usecase.GetMovieDetailsWithFallbackUs
 import com.skorovnavi.movie_library.domain.usecase.GetMoviesUseCase
 import com.skorovnavi.movie_library.domain.usecase.ObserveFavoriteIdsUseCase
 import com.skorovnavi.movie_library.domain.usecase.ObserveFavoritesUseCase
+import com.skorovnavi.movie_library.domain.usecase.ObserveProfileUseCase
+import com.skorovnavi.movie_library.domain.usecase.SaveProfileUseCase
 import com.skorovnavi.movie_library.domain.usecase.ToggleFavoriteUseCase
 import com.skorovnavi.movie_library.ui.screen.detail.MovieDetailViewModel
 import com.skorovnavi.movie_library.ui.screen.favorites.FavoritesViewModel
 import com.skorovnavi.movie_library.ui.screen.filters.FiltersViewModel
 import com.skorovnavi.movie_library.ui.screen.list.MovieListViewModel
+import com.skorovnavi.movie_library.ui.screen.profile.ProfileViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
@@ -65,6 +68,17 @@ object AppViewModelProvider {
 
         initializer {
             FiltersViewModel(filterRepo = movieApplication().container.filterRepository)
+        }
+
+        initializer {
+            ProfileViewModel(
+                observeProfileUseCase = ObserveProfileUseCase(
+                    repo = movieApplication().container.profileRepository
+                ),
+                saveProfileUseCase = SaveProfileUseCase(
+                    repo = movieApplication().container.profileRepository
+                )
+            )
         }
     }
 }

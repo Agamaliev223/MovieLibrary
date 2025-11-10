@@ -1,9 +1,12 @@
 package com.skorovnavi.movie_library.navigation
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -13,6 +16,9 @@ import com.skorovnavi.movie_library.ui.screen.detail.MovieDetailScreen
 import com.skorovnavi.movie_library.ui.screen.favorites.FavoritesListScreen
 import com.skorovnavi.movie_library.ui.screen.filters.FiltersScreen
 import com.skorovnavi.movie_library.ui.screen.list.MovieListScreen
+import com.skorovnavi.movie_library.ui.screen.profile.ProfileEditScreen
+import com.skorovnavi.movie_library.ui.screen.profile.ProfileScreen
+import androidx.core.net.toUri
 
 @Composable
 fun MovieAppNavigation(modifier: Modifier = Modifier) {
@@ -67,6 +73,20 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
             composable(Routes.MOVIE_FILTERS) {
                 FiltersScreen(
                     onDone = { navController.popBackStack() },
+                    modifier = modifier,
+                )
+            }
+
+            composable(BottomNavItem.Profile.route) {
+                ProfileScreen(
+                    onEditClick = { navController.navigate(Routes.PROFILE_EDIT) },
+                    modifier = modifier,
+                )
+            }
+
+            composable(Routes.PROFILE_EDIT) {
+                ProfileEditScreen(
+                    onBack = { navController.popBackStack() },
                     modifier = modifier,
                 )
             }
