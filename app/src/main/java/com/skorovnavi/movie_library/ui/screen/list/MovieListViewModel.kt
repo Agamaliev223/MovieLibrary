@@ -6,7 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.skorovnavi.movie_library.domain.repository.FilterRepository
 import com.skorovnavi.movie_library.domain.usecase.GetMovieDetailsUseCase
 import com.skorovnavi.movie_library.domain.usecase.GetMoviesUseCase
+import com.skorovnavi.movie_library.domain.usecase.MarkNotificationPopupShownUseCase
 import com.skorovnavi.movie_library.domain.usecase.ObserveFavoriteIdsUseCase
+import com.skorovnavi.movie_library.domain.usecase.ShouldShowNotificationPopupUseCase
 import com.skorovnavi.movie_library.domain.usecase.ToggleFavoriteUseCase
 import com.skorovnavi.movie_library.model.Movie
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,14 +23,20 @@ class MovieListViewModel(
     private val observeFavoriteIdsUseCase: ObserveFavoriteIdsUseCase,
     private val toggleFavoriteUseCase: ToggleFavoriteUseCase,
     private val filterRepo: FilterRepository,
+    private val shouldShowPopupUseCase: ShouldShowNotificationPopupUseCase,
+    private val markPopupShownUseCase: MarkNotificationPopupShownUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MovieListUiState())
     val uiState: StateFlow<MovieListUiState> = _uiState.asStateFlow()
 
+    private val _showPermissionPopup = MutableStateFlow(false)
+    val showPermissionPopup: StateFlow<Boolean> = _showPermissionPopup
+
     init {
         observeFavoriteIds()
         observeFilters()
+        observePopupState()
     }
 
     private fun observeFavoriteIds() {
@@ -154,6 +162,25 @@ class MovieListViewModel(
 
     fun clearError() {
         _uiState.update { it.copy(error = null) }
+    }
+
+    private fun observePopupState() {
+        viewModelScope.launch {
+            shouldShowPopupUseCase().collect { wasHandled ->
+                _showPermissionPopup.value = !wasHandled
+            }
+        }
+    }
+
+    fun onPermissionGranted() {
+        viewModelScope.launch {
+            markPopupShownUseCase()
+            _showPermissionPopup.value = false
+        }
+    }
+
+    fun onSkipPermission() {
+        _showPermissionPopup.value = false
     }
 }
 

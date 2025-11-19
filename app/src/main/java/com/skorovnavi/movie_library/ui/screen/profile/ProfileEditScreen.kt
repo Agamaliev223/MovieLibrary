@@ -1,6 +1,7 @@
 package com.skorovnavi.movie_library.ui.screen.profile
 
 import android.Manifest
+import android.app.TimePickerDialog
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -39,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -46,6 +49,7 @@ import coil.compose.AsyncImage
 import com.skorovnavi.movie_library.R
 import com.skorovnavi.movie_library.di.AppViewModelProvider
 import java.io.OutputStream
+import java.util.Calendar
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,6 +61,7 @@ fun ProfileEditScreen(
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
+    val showTime = remember { mutableStateOf(false) }
 
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview()
@@ -76,7 +81,8 @@ fun ProfileEditScreen(
                     it,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
                 )
-            } catch (_: SecurityException) {}
+            } catch (_: SecurityException) {
+            }
             viewModel.onPhotoUriChange(it.toString())
         }
     }
@@ -129,8 +135,9 @@ fun ProfileEditScreen(
 
             IconButton(
                 onClick = {
-                    viewModel.saveProfile()
-                    onBack()
+                    if (viewModel.saveProfile()) {
+                        onBack()
+                    }
                 },
             ) {
                 Icon(Icons.Default.Check, contentDescription = "Save")
@@ -192,6 +199,22 @@ fun ProfileEditScreen(
             )
         }
 
+        if (showTime.value) {
+            val calendar = Calendar.getInstance()
+            TimePickerDialog(
+                context,
+                { _, hour, minute ->
+                    val formatted = "%02d:%02d".format(hour, minute)
+                    viewModel.updateNotificationTime(formatted)
+                },
+                calendar.get(Calendar.HOUR_OF_DAY),
+                calendar.get(Calendar.MINUTE),
+                true
+            ).show()
+
+            showTime.value = false
+        }
+
         OutlinedTextField(
             value = state.name,
             onValueChange = viewModel::onNameChange,
@@ -217,6 +240,31 @@ fun ProfileEditScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 8.dp, start = 16.dp, end = 16.dp),
+        )
+
+        OutlinedTextField(
+            value = state.notificationTime,
+            onValueChange = { viewModel.updateNotificationTime(it) },
+            label = { Text("Время выхода нового фильма") },
+            trailingIcon = {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_time),
+                    contentDescription = null,
+                    modifier = Modifier.clickable { showTime.value = true },
+                )
+            },
+            isError = state.notificationTimeError != null,
+            supportingText = {
+                state.notificationTimeError?.let {
+                    Text(
+                        text = it,
+                        color = Color.Red,
+                    )
+                }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp, start = 16.dp, end = 16.dp),
         )
     }
 }

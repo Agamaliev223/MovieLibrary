@@ -25,7 +25,8 @@ class ProfileViewModel(
                     name = profile.name,
                     position = profile.position,
                     photoUri = profile.photoUri,
-                    resumeUrl = profile.resumeUrl
+                    resumeUrl = profile.resumeUrl,
+                    notificationTime = profile.notificationTime,
                 )
             }
         }
@@ -36,16 +37,51 @@ class ProfileViewModel(
     fun onResumeUrlChange(value: String) = _state.update { it.copy(resumeUrl = value) }
     fun onPhotoUriChange(value: String) = _state.update { it.copy(photoUri = value) }
 
-    fun saveProfile() {
-        viewModelScope.launch {
-            val profile = UserProfile(
-                name = _state.value.name,
-                position = _state.value.position,
-                photoUri = _state.value.photoUri,
-                resumeUrl = _state.value.resumeUrl
+    fun updateNotificationTime(value: String) {
+        _state.update { current ->
+            current.copy(
+                notificationTime = value,
+                notificationTimeError = null
             )
-            saveProfileUseCase(profile)
         }
+    }
+
+    fun saveProfile(): Boolean {
+        val snapshot = _state.value
+
+        if (snapshot.notificationTime.isNotEmpty()) {
+            val isValid = isTimeFormatCorrect(snapshot.notificationTime)
+            if (!isValid) {
+                _state.update { it.copy(notificationTimeError = "Неверный формат времени") }
+                return false
+            }
+        }
+
+        _state.update { it.copy(notificationTimeError = null) }
+
+        viewModelScope.launch {
+            val updated = UserProfile(
+                name = snapshot.name,
+                position = snapshot.position,
+                photoUri = snapshot.photoUri,
+                resumeUrl = snapshot.resumeUrl,
+                notificationTime = snapshot.notificationTime
+            )
+            saveProfileUseCase(updated)
+        }
+
+        return true
+    }
+
+    private fun isTimeFormatCorrect(value: String): Boolean {
+        if (!value.contains(":") || value.length != 5) return false
+
+        val (hoursStr, minutesStr) = value.split(":")
+
+        val hours = hoursStr.toIntOrNull() ?: return false
+        val minutes = minutesStr.toIntOrNull() ?: return false
+
+        return hours in 0..23 && minutes in 0..59
     }
 }
 
@@ -53,5 +89,7 @@ data class ProfileState(
     val name: String = "",
     val position: String = "",
     val photoUri: String = "",
-    val resumeUrl: String = ""
+    val resumeUrl: String = "",
+    val notificationTime: String = "",
+    val notificationTimeError: String? = null,
 )

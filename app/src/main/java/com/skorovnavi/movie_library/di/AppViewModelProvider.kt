@@ -8,10 +8,12 @@ import com.skorovnavi.movie_library.MovieLibraryApplication
 import com.skorovnavi.movie_library.domain.usecase.GetMovieDetailsUseCase
 import com.skorovnavi.movie_library.domain.usecase.GetMovieDetailsWithFallbackUseCase
 import com.skorovnavi.movie_library.domain.usecase.GetMoviesUseCase
+import com.skorovnavi.movie_library.domain.usecase.MarkNotificationPopupShownUseCase
 import com.skorovnavi.movie_library.domain.usecase.ObserveFavoriteIdsUseCase
 import com.skorovnavi.movie_library.domain.usecase.ObserveFavoritesUseCase
 import com.skorovnavi.movie_library.domain.usecase.ObserveProfileUseCase
 import com.skorovnavi.movie_library.domain.usecase.SaveProfileUseCase
+import com.skorovnavi.movie_library.domain.usecase.ShouldShowNotificationPopupUseCase
 import com.skorovnavi.movie_library.domain.usecase.ToggleFavoriteUseCase
 import com.skorovnavi.movie_library.ui.screen.detail.MovieDetailViewModel
 import com.skorovnavi.movie_library.ui.screen.favorites.FavoritesViewModel
@@ -39,6 +41,12 @@ object AppViewModelProvider {
                     favoritesRepo = movieApplication().container.favoritesRepository,
                 ),
                 filterRepo = movieApplication().container.filterRepository,
+                shouldShowPopupUseCase = ShouldShowNotificationPopupUseCase(
+                    repo = movieApplication().container.notificationPopupRepository,
+                ),
+                markPopupShownUseCase = MarkNotificationPopupShownUseCase(
+                    repo = movieApplication().container.notificationPopupRepository,
+                ),
             )
         }
 
@@ -76,7 +84,8 @@ object AppViewModelProvider {
                     repo = movieApplication().container.profileRepository
                 ),
                 saveProfileUseCase = SaveProfileUseCase(
-                    repo = movieApplication().container.profileRepository
+                    repo = movieApplication().container.profileRepository,
+                    alarmPlanner = movieApplication().container.alarmPlanner,
                 )
             )
         }
