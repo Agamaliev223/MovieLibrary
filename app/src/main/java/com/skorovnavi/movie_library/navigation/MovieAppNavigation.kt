@@ -11,12 +11,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.skorovnavi.movie_library.di.AppViewModelProvider
-import com.skorovnavi.movie_library.presentation.screen.detail.MovieDetailScreen
-import com.skorovnavi.movie_library.presentation.screen.favorites.FavoritesListScreen
-import com.skorovnavi.movie_library.presentation.screen.filters.FiltersScreen
-import com.skorovnavi.movie_library.presentation.screen.list.MovieListScreen
-import com.skorovnavi.movie_library.presentation.screen.profile.ProfileEditScreen
-import com.skorovnavi.movie_library.presentation.screen.profile.ProfileScreen
+import com.skorovnavi.movie_library.presentation.example.detail.MovieDetailScreen
+import com.skorovnavi.movie_library.presentation.favorites.FavoritesListScreen
+import com.skorovnavi.movie_library.presentation.filters.FiltersScreen
+import com.skorovnavi.movie_library.presentation.list.MovieListScreen
+import com.skorovnavi.movie_library.presentation.profile.ProfileEditScreen
+import com.skorovnavi.movie_library.presentation.profile.ProfileScreen
 
 @Composable
 fun MovieAppNavigation(modifier: Modifier = Modifier) {

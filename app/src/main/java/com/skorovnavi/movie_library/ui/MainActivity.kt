@@ -9,7 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.skorovnavi.movie_library.navigation.MovieAppNavigation
-import com.skorovnavi.movie_library.presentation.theme.MovieLibraryTheme
+import com.skrovnavi.movie_library.ui_kit.theme.MovieLibraryTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

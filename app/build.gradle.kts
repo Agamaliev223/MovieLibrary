@@ -58,7 +58,12 @@ android {
 dependencies {
     implementation(project(":data"))
     implementation(project(":domain"))
-    implementation(project(":presentation"))
+    implementation(project(":presentation:screens:detail"))
+    implementation(project(":presentation:screens:favorites"))
+    implementation(project(":presentation:screens:filters"))
+    implementation(project(":presentation:screens:list"))
+    implementation(project(":presentation:screens:profile"))
+    implementation(project(":presentation:ui_kit"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
