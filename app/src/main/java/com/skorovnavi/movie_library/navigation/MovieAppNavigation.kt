@@ -1,24 +1,22 @@
 package com.skorovnavi.movie_library.navigation
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.skorovnavi.movie_library.ui.screen.detail.MovieDetailScreen
-import com.skorovnavi.movie_library.ui.screen.favorites.FavoritesListScreen
-import com.skorovnavi.movie_library.ui.screen.filters.FiltersScreen
-import com.skorovnavi.movie_library.ui.screen.list.MovieListScreen
-import com.skorovnavi.movie_library.ui.screen.profile.ProfileEditScreen
-import com.skorovnavi.movie_library.ui.screen.profile.ProfileScreen
-import androidx.core.net.toUri
+import com.skorovnavi.movie_library.di.AppViewModelProvider
+import com.skorovnavi.movie_library.presentation.screen.detail.MovieDetailScreen
+import com.skorovnavi.movie_library.presentation.screen.favorites.FavoritesListScreen
+import com.skorovnavi.movie_library.presentation.screen.filters.FiltersScreen
+import com.skorovnavi.movie_library.presentation.screen.list.MovieListScreen
+import com.skorovnavi.movie_library.presentation.screen.profile.ProfileEditScreen
+import com.skorovnavi.movie_library.presentation.screen.profile.ProfileScreen
 
 @Composable
 fun MovieAppNavigation(modifier: Modifier = Modifier) {
@@ -41,6 +39,7 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                     },
                     onFiltersClick = { navController.navigate(Routes.MOVIE_FILTERS) },
                     modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
 
@@ -51,6 +50,7 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                     },
                     onFiltersClick = { navController.navigate(Routes.MOVIE_FILTERS) },
                     modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
 
@@ -67,6 +67,7 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                 MovieDetailScreen(
                     movieId = movieId,
                     modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
 
@@ -74,6 +75,7 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                 FiltersScreen(
                     onDone = { navController.popBackStack() },
                     modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
 
@@ -81,6 +83,7 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                 ProfileScreen(
                     onEditClick = { navController.navigate(Routes.PROFILE_EDIT) },
                     modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
 
@@ -88,6 +91,7 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                 ProfileEditScreen(
                     onBack = { navController.popBackStack() },
                     modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
         }

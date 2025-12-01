@@ -15,11 +15,11 @@ import com.skorovnavi.movie_library.domain.usecase.ObserveProfileUseCase
 import com.skorovnavi.movie_library.domain.usecase.SaveProfileUseCase
 import com.skorovnavi.movie_library.domain.usecase.ShouldShowNotificationPopupUseCase
 import com.skorovnavi.movie_library.domain.usecase.ToggleFavoriteUseCase
-import com.skorovnavi.movie_library.ui.screen.detail.MovieDetailViewModel
-import com.skorovnavi.movie_library.ui.screen.favorites.FavoritesViewModel
-import com.skorovnavi.movie_library.ui.screen.filters.FiltersViewModel
-import com.skorovnavi.movie_library.ui.screen.list.MovieListViewModel
-import com.skorovnavi.movie_library.ui.screen.profile.ProfileViewModel
+import com.skorovnavi.movie_library.presentation.screen.detail.MovieDetailViewModel
+import com.skorovnavi.movie_library.presentation.screen.favorites.FavoritesViewModel
+import com.skorovnavi.movie_library.presentation.screen.filters.FiltersViewModel
+import com.skorovnavi.movie_library.presentation.screen.list.MovieListViewModel
+import com.skorovnavi.movie_library.presentation.screen.profile.ProfileViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
