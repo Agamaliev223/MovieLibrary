@@ -1,29 +1,22 @@
 package com.skorovnavi.movie_library.navigation
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavDestination
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavHostController
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.skorovnavi.movie_library.R
-import com.skorovnavi.movie_library.ui.screen.detail.MovieDetailScreen
-import com.skorovnavi.movie_library.ui.screen.list.MovieListScreen
+import com.skorovnavi.movie_library.di.AppViewModelProvider
+import com.skorovnavi.movie_library.presentation.example.detail.MovieDetailScreen
+import com.skorovnavi.movie_library.presentation.favorites.FavoritesListScreen
+import com.skorovnavi.movie_library.presentation.filters.FiltersScreen
+import com.skorovnavi.movie_library.presentation.list.MovieListScreen
+import com.skorovnavi.movie_library.presentation.profile.ProfileEditScreen
+import com.skorovnavi.movie_library.presentation.profile.ProfileScreen
 
 @Composable
 fun MovieAppNavigation(modifier: Modifier = Modifier) {
@@ -44,7 +37,20 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                     onMovieClick = { movieId ->
                         navController.navigate(Routes.createMovieDetailRoute(movieId))
                     },
-                    modifier = modifier
+                    onFiltersClick = { navController.navigate(Routes.MOVIE_FILTERS) },
+                    modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                )
+            }
+
+            composable(BottomNavItem.Favorites.route) {
+                FavoritesListScreen(
+                    onMovieClick = { movieId ->
+                        navController.navigate(Routes.createMovieDetailRoute(movieId))
+                    },
+                    onFiltersClick = { navController.navigate(Routes.MOVIE_FILTERS) },
+                    modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
 
@@ -60,7 +66,32 @@ fun MovieAppNavigation(modifier: Modifier = Modifier) {
                 val movieId = backStackEntry.arguments?.getLong("movieId") ?: 0L
                 MovieDetailScreen(
                     movieId = movieId,
-                    modifier = modifier
+                    modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                )
+            }
+
+            composable(Routes.MOVIE_FILTERS) {
+                FiltersScreen(
+                    onDone = { navController.popBackStack() },
+                    modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                )
+            }
+
+            composable(BottomNavItem.Profile.route) {
+                ProfileScreen(
+                    onEditClick = { navController.navigate(Routes.PROFILE_EDIT) },
+                    modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                )
+            }
+
+            composable(Routes.PROFILE_EDIT) {
+                ProfileEditScreen(
+                    onBack = { navController.popBackStack() },
+                    modifier = modifier,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
                 )
             }
         }
