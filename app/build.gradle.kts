@@ -82,14 +82,8 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
-    // загрузка изображений из сети
-    implementation(libs.coil.compose)
-
     // навигация compose
     implementation(libs.androidx.navigation.compose)
-
-    // иконки
-    implementation(libs.androidx.material.icons.extended)
 
     // локальное хранение данных Room
     implementation(libs.androidx.room.runtime)

@@ -56,9 +56,6 @@ dependencies {
     // загрузка изображений из сети
     implementation(libs.coil.compose)
 
-    // навигация compose
-    implementation(libs.androidx.navigation.compose)
-
     // иконки
     implementation(libs.androidx.material.icons.extended)
 }
